@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>键上冒险 · 激流勇进与抓小偷</title>
+<title>键上冒险 · 僵尸围城</title>
 <meta name="author" content="chuntianhuahua350-commits">
-<meta name="description" content="免费像素打字游戏，在山林里划艇、在城市里追捕小偷，驾驶飞机穿越 3D 浮岛。闯过十个随机生成的关卡，支持字母、单词、拼音和自选词库。">
+<meta name="description" content="免费像素打字游戏，打字击退僵尸、守住路障。还可以探索幽灵古堡、漂流、追捕小偷或驾驶飞机。5 种玩法，16 个关卡，支持自选词库。">
 <meta name="theme-color" content="#14223b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314223b'/%3E%3Cpath d='M6 8h20v3h3v14h-6v-4H9v4H3V11h3z' fill='%2355ead1'/%3E%3Cpath d='M9 11h3v3h3v3h-3v3H9v-3H6v-3h3z' fill='%2314223b'/%3E%3Cpath d='M19 15h3v3h-3zm4-4h3v3h-3z' fill='%23ffcf35'/%3E%3C/svg%3E">
 <style>
@@ -207,7 +207,7 @@ input[type=checkbox]{accent-color:#60e4ce;cursor:pointer;width:16px;height:16px;
 <body>
 <nav>
 <div class="brand"><svg viewBox="0 0 40 30" fill="#55ead1" shape-rendering="crispEdges"><path d="M6 5h5V2h7v3h4V2h7v3h5v4h3v6h2v12h-3v2h-6v-3h-3v-3H13v3h-3v3H4v-2H1V15h2V9h3z"/><path fill="#1fa9bb" d="M1 22h3v3h6v-3h3v-2h14v2h3v3h6v-4h3v6h-3v2h-6v-3h-3v-3H13v3h-3v3H4v-2H1z"/><path d="M10 9h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#101d35"/><path d="M24 15h4v4h-4z" fill="#fff49c"/><path d="M29 10h4v4h-4z" fill="#fa626c"/><path d="M7 6h10v2H7z" fill="#dbfff1"/></svg><span>键上<b>冒险</b></span></div>
-<div class="tabs"><button data-game="0" class="active"><i data-icon="wave"></i>激流勇进</button><button data-game="1"><i data-icon="mask"></i>抓小偷</button><button data-game="2"><i data-icon="plane"></i>云端飞行<sup>3D</sup></button><button data-game="3"><i data-icon="spirit"></i>幽灵古堡</button><button data-game="4"><i data-icon="skull"></i>僵尸围城</button></div>
+<div class="tabs"><button data-game="0"><i data-icon="wave"></i>激流勇进</button><button data-game="1"><i data-icon="mask"></i>抓小偷</button><button data-game="2"><i data-icon="plane"></i>云端飞行<sup>3D</sup></button><button data-game="3"><i data-icon="spirit"></i>幽灵古堡</button><button data-game="4" class="active"><i data-icon="skull"></i>僵尸围城</button></div>
 <div class="controls"><button id="settings" title="更换难度或词库" aria-label="难度与词库"><i data-icon="bars"></i><span class="book">词库</span><span id="difficulty">挑战</span><i data-icon="down"></i></button><button id="help" title="玩法说明" aria-label="玩法说明"><i data-icon="help"></i></button><button id="sound" title="音乐与音效" aria-label="音乐与音效"></button><button id="pause" title="暂停 (Esc)" aria-label="暂停"><i data-icon="pause"></i></button></div>
 </nav>
 <main id="stage">
@@ -260,7 +260,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 $('restart').querySelector('kbd').textContent='Shift + ↵';
 const A=$('art');let g=A.getContext('2d',{alpha:false});const PI=Math.PI,TAU=PI*2,{sin,cos,abs,min,max,floor,round,pow}=Math;
-let W,H,U,sw,sh,dpr,clock=0,scroll=0,particles=[],mode=0,state='ready',modal='',cfg={level:1,type:1,custom:''},s,record=0,sound=true;
+let W,H,U,sw,sh,dpr,clock=0,scroll=0,particles=[],mode=4,state='ready',modal='',cfg={level:1,type:1,custom:''},s,record=0,sound=true;
 const rng=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const clamp=(v,a,b)=>max(a,min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
 function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(round(x),round(y),round(w),round(h))}
